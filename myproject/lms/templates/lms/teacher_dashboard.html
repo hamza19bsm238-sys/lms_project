@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty LMS Portal - GTAC Sialkot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: #f8fafc; display: flex; min-height: 100vh; color: #1e293b; }
+
+        /* Left Hand Navigation Sidebar (VU Style) */
+        .sidebar { width: 270px; background: #0b2214; color: #94a3b8; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100; }
+        .sidebar-brand { padding: 24px; font-size: 22px; font-weight: 700; color: white; border-bottom: 1px solid #143520; text-align: center; }
+        .sidebar-brand span { color: #ff6e40; }
+        
+        .faculty-profile-summary { padding: 20px; text-align: center; background: #112f1c; border-bottom: 1px solid #143520; }
+        .avatar-circle { width: 65px; height: 65px; background: #ff6e40; color: white; font-weight: 700; font-size: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; }
+        .faculty-name { color: white; font-size: 15px; font-weight: 600; }
+        .faculty-title { font-size: 12px; color: #a7f3d0; }
+
+        .sidebar-menu { list-style: none; padding: 15px 0; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 14px; padding: 12px 24px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s ease; }
+        .sidebar-menu a:hover, .sidebar-menu li.active a { background: #0b522a; color: white; }
+
+        /* Content Frames workspace */
+        .main-content { margin-left: 270px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .top-bar { height: 70px; background: white; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+        .top-bar h2 { font-size: 20px; font-weight: 600; color: #0f172a; }
+        .logout-link { color: #64748b; text-decoration: none; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .logout-link:hover { color: #ef4444; }
+
+        .dashboard-body { padding: 30px; max-width: 1250px; width: 100%; margin: 0 auto; }
+
+        /* Faculty Metrics Quick Overview Cards */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .metric-box { background: white; border-radius: 12px; padding: 24px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
+        .metric-info h3 { font-size: 26px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+        .metric-info p { font-size: 13px; color: #64748b; font-weight: 500; }
+        .metric-icon { width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .box-blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .box-purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+        .box-emerald { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+        /* Dynamic Task Setup Form Layout Block */
+        .layout-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; }
+        .content-card { background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; margin-bottom: 25px; }
+        .card-header-title { font-size: 16px; font-weight: 600; color: #0f172a; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+
+        /* Management Dashboard Input styling form elements */
+        .task-form { display: flex; flex-direction: column; gap: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-control-block { display: flex; flex-direction: column; gap: 6px; }
+        .form-control-block label { font-size: 13px; font-weight: 500; color: #475569; }
+        .form-input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
+        .form-input:focus { border-color: #0b522a; }
+        .submit-task-btn { background: #0b522a; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; transition: background 0.2s; margin-top: 10px; }
+        .submit-task-btn:hover { background: #083d1f; }
+
+        /* Interactive Pending Submissions Activity Stack */
+        .submission-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e2e8f0; }
+        .submission-item:last-child { border: none; }
+        .student-meta h5 { font-size: 14px; color: #0f172a; font-weight: 600; }
+        .student-meta p { font-size: 12px; color: #64748b; }
+        .badge-type { font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+        .badge-assign { background: #eff6ff; color: #1e40af; }
+        .badge-quiz { background: #fef3c7; color: #92400e; }
+        .grade-action-link { font-size: 13px; color: #ff6e40; text-decoration: none; font-weight: 600; }
+        .grade-action-link:hover { text-decoration: underline; }
+
+        .mobile-header { display: none; background: #0b2214; color: white; padding: 15px 20px; align-items: center; justify-content: space-between; }
+
+        @media (max-width: 992px) { .layout-split { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; display: none; }
+            .sidebar.show { display: flex; }
+            .main-content { margin-left: 0; }
+            .mobile-header { display: flex; }
+            .top-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-header">
+        <h3>GTAC Faculty LMS</h3>
+        <i class="fa-solid fa-bars" id="toggle-sidebar-btn" style="cursor:pointer; font-size:20px;"></i>
+    </div>
+
+    <nav class="sidebar" id="faculty-sidebar">
+        <div class="sidebar-brand">GTAC<span> LMS</span></div>
+        
+        <div class="faculty-profile-summary">
+            <div class="avatar-circle">HR</div>
+            <div class="faculty-name">Prof. Habib ur Rehman</div>
+            <div class="faculty-title">Senior Faculty Member</div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active"><a href="#"><i class="fa-solid fa-chart-pie"></i> Professor Dashboard</a></li>
+            <li><a href="#"><i class="fa-solid fa-plus-minus"></i> Assign Task Panel</a></li>
+            <li><a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Gradebook Center</a></li>
+            <li><a href="#"><i class="fa-solid fa-users"></i> Course Roster List</a></li>
+            <li><a href="#"><i class="fa-solid fa-message"></i> Discussion Boards</a></li>
+            <li><a href="{% url 'login' %}"><i class="fa-solid fa-right-from-bracket"></i> Exit Portal</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <header class="top-bar">
+            <h2>Faculty Management Engine</h2>
+            <a href="{% url 'login' %}" class="logout-link"><i class="fa-solid fa-power-off"></i> Terminate Session</a>
+        </header>
+
+        <main class="dashboard-body">
+            
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-info">
+                        <h3>142</h3>
+                        <p>Total Active Students</p>
+                    </div>
+                    <div class="metric-icon box-blue"><i class="fa-solid fa-user-group"></i></div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-info">
+                        <h3>03</h3>
+                        <p>Assigned Courses</p>
+                    </div>
+                    <div class="metric-icon box-purple"><i class="fa-solid fa-graduation-cap"></i></div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-info">
+                        <h3>18</h3>
+                        <p>Ungraded Submissions</p>
+                    </div>
+                    <div class="metric-icon box-emerald"><i class="fa-solid fa-square-poll-horizontal"></i></div>
+                </div>
+            </div>
+
+            <div class="layout-split">
+                <div class="content-card">
+                    <div class="card-header-title">
+                        <span><i class="fa-solid fa-file-circle-plus" style="color:#0b522a; margin-right:8px;"></i> Issue New Assignment / Quiz</span>
+                        <span style="font-size:12px; color:#64748b;">All fields required</span>
+                    </div>
+
+                    <form class="task-form" onsubmit="alert('Task deployed successfully into student streams!'); return false;">
+                        <div class="form-row">
+                            <div class="form-control-block">
+                                <label>Target Class / Course</label>
+                                <select class="form-input">
+                                    <option>ME-301 - Advanced CNC Machining</option>
+                                    <option>EE-210 - Industrial PLC Systems</option>
+                                    <option>CS-102 - Web Application Architecture</option>
+                                </select>
+                            </div>
+                            <div class="form-control-block">
+                                <label>Evaluation Task Classification</label>
+                                <select class="form-input">
+                                    <option>Assignment File Dropbox</option>
+                                    <option>Online Objective MCQ Quiz</option>
+                                    <option>Graded Discussion Board (GDB)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-control-block">
+                            <label>Task Title / Topic Headline</label>
+                            <input type="text" class="form-input" placeholder="e.g. Midterm Lab Quiz 02 / Assignment 1 Core Basics" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-control-block">
+                                <label>Maximum Attainable Score</label>
+                                <input type="number" class="form-input" value="20" required>
+                            </div>
+                            <div class="form-control-block">
+                                <label>Submission Deadline Date</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-control-block">
+                            <label>Deployment Instructions Text</label>
+                            <textarea class="form-input" rows="4" placeholder="Type core parameters, objective rules, or criteria metrics profile details here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-task-btn"><i class="fa-solid fa-paper-plane"></i> Deploy Task to Student Portals</button>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header-title">
+                        <span><i class="fa-solid fa-clock-rotate-left" style="color:#ff6e40; margin-right:8px;"></i> Pending Review Queue</span>
+                    </div>
+
+                    <div class="submission-item">
+                        <div class="student-meta">
+                            <h5>Arsalan Khan <span class="badge-type badge-assign">Assignment</span></h5>
+                            <p>Course: CS-102 &bull; Filed: Today</p>
+                        </div>
+                        <a href="#" class="grade-action-link">Evaluate &rarr;</a>
+                    </div>
+
+                    <div class="submission-item">
+                        <div class="student-meta">
+                            <h5>Zainab Bibi <span class="badge-type badge-quiz">Quiz 01</span></h5>
+                            <p>Course: EE-210 &bull; Filed: Yesterday</p>
+                        </div>
+                        <a href="#" class="grade-action-link">Evaluate &rarr;</a>
+                    </div>
+
+                    <div class="submission-item">
+                        <div class="student-meta">
+                            <h5>Muhammad Bilal <span class="badge-type badge-assign">Assignment</span></h5>
+                            <p>Course: ME-301 &bull; Filed: 2 Days Ago</p>
+                        </div>
+                        <a href="#" class="grade-action-link">Evaluate &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('toggle-sidebar-btn');
+        const sidebarFrame = document.getElementById('faculty-sidebar');
+
+        menuBtn.addEventListener('click', () => {
+            sidebarFrame.classList.toggle('show');
+        });
+    </script>
+
+</body>
+</html>

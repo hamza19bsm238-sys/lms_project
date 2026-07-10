@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTAC Sialkot - LMS Gateways</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        
+        .header-area { text-align: center; margin-bottom: 40px; }
+        .header-area h1 { font-size: 36px; color: #0b522a; font-weight: 700; margin-bottom: 10px; }
+        .header-area h1 span { color: #ff6e40; }
+        .header-area p { color: #64748b; font-size: 16px; }
+
+        .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; width: 100%; }
+        
+        .portal-card { background: white; border-radius: 16px; border: 1px solid #e2e8f0; padding: 40px 30px; text-align: center; text-decoration: none; color: inherit; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: all 0.3s ease; }
+        .portal-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(11, 82, 42, 0.1); border-color: #0b522a; }
+
+        .icon-box { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; font-size: 32px; transition: all 0.3s ease; }
+        
+        /* Individual Role Themes */
+        .student-card .icon-box { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .student-card:hover .icon-box { background: #3b82f6; color: white; }
+        
+        .teacher-card .icon-box { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .teacher-card:hover .icon-box { background: #10b981; color: white; }
+        
+        .admin-card .icon-box { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .admin-card:hover .icon-box { background: #ef4444; color: white; }
+
+        .portal-card h3 { font-size: 22px; font-weight: 600; color: #0f172a; margin-bottom: 12px; }
+        .portal-card p { font-size: 14px; color: #64748b; line-height: 1.6; margin-bottom: 24px; }
+        
+        .portal-btn { display: inline-block; padding: 10px 24px; border-radius: 50px; font-size: 14px; font-weight: 600; background: #f1f5f9; color: #475569; transition: all 0.2s ease; }
+        .portal-card:hover .portal-btn { background: #0b522a; color: white; }
+
+        .back-home { margin-top: 40px; text-decoration: none; color: #0b522a; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+        .back-home:hover { color: #ff6e40; }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <h1>GTAC<span> LMS Portal Gateway</span></h1>
+        <p>Select your user profile classification role to enter management environments</p>
+    </div>
+
+    <div class="portal-grid">
+        <a href="{% url 'student_login_page' %}" class="portal-card student-card">
+            <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Student LMS</h3>
+            <p>Access your enrolled curriculum schedules, assignments performance, grading sheets and learning metrics profiles.</p>
+            <span class="portal-btn">Enter Portal</span>
+        </a>
+
+        <a href="{% url 'teacher_login_page' %}" class="portal-card teacher-card">
+            <div class="icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3>Teacher LMS</h3>
+            <p>Manage classroom attendance records, submit academic evaluation reports, and distribute digital coursework materials.</p>
+            <span class="portal-btn">Enter Portal</span>
+        </a>
+
+        <a href="{% url 'admin_login_page' %}" class="portal-card admin-card">
+            <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div>
+            <h3>Admin LMS</h3>
+            <p>Configure institute systemic settings, adjust registration workflows, track performance logs, and manage user roles.</p>
+            <span class="portal-btn">Enter Portal</span>
+        </a>
+    </div>
+
+    <a href="{% url 'home' %}" class="back-home"><i class="fa-solid fa-arrow-left"></i> Return to Main Webpage</a>
+
+</body>
+</html>
